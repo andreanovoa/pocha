@@ -113,8 +113,10 @@
     var rounds = [];
     var i;
     for (i = 1; i <= maxCards; i++) rounds.push(i);
-    var repeats = repeatMiddle ? (numPlayers - 1) * numPlayers : numPlayers - 1;
-    for (i = 0; i < repeats; i++) rounds.push(maxCards);
+    // manos largas en total: una por jugador, o una vuelta entera por jugador si se repiten
+    // long hands in total: one per player, or one full lap per player when they are repeated
+    var longHands = repeatMiddle ? numPlayers * numPlayers : numPlayers;
+    for (i = 1; i < longHands; i++) rounds.push(maxCards);
     for (i = maxCards - 1; i >= 1; i--) rounds.push(i);
     return rounds;
   }
