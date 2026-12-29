@@ -8,7 +8,7 @@ The page is plain HTML, CSS and JavaScript with no build step. GitHub Pages serv
 |---|---|
 | `index.html` | the page |
 | `app.js`, `app.css` | the scoreboard |
-| `i18n.js` | Spanish and English text |
+| `i18n.js` | Spanish, Galician and English text |
 | `cloud.js`, `firebase-config.js` | optional accounts: sign-in, saved games and statistics |
 | `sw.js`, `manifest.webmanifest`, `icons/` | the installable app; bump `CACHE` in `sw.js` when the files change |
 | `firestore.rules` | the Firestore security rules |

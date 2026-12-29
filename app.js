@@ -43,7 +43,7 @@
 
   function preferredLang() {
     var stored = load(LS.lang, null);
-    return stored === 'en' ? 'en' : 'es';
+    return stored === 'en' || stored === 'gl' ? stored : 'es';
   }
 
   var lang = preferredLang();
@@ -1051,7 +1051,7 @@
   function dateLabel(iso) {
     var d = new Date(iso);
     if (isNaN(d.getTime())) return '';
-    return d.toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    return d.toLocaleDateString({ es: 'es-ES', gl: ['gl-ES', 'es-ES'], en: 'en-GB' }[lang], { day: 'numeric', month: 'short', year: 'numeric' });
   }
 
   function statsView() {
@@ -1141,7 +1141,7 @@
     email.type = 'email';
     email.required = true;
     email.autocomplete = 'email';
-    email.placeholder = lang === 'es' ? 'nombre@ejemplo.com' : 'name@example.com';
+    email.placeholder = { es: 'nombre@ejemplo.com', gl: 'nome@exemplo.com', en: 'name@example.com' }[lang];
     field.appendChild(email);
     form.appendChild(field);
     var send = el('button', null, t('emailSend'));
@@ -1470,6 +1470,8 @@
   var FLAGS = {
     es: '<svg viewBox="0 0 750 500" aria-hidden="true"><rect width="750" height="500" fill="#c60b1e"/>' +
         '<rect y="125" width="750" height="250" fill="#ffc400"/></svg>',
+    gl: '<svg viewBox="0 0 750 500" aria-hidden="true"><rect width="750" height="500" fill="#fff"/>' +
+        '<path d="M0 0L750 500" stroke="#0099cc" stroke-width="125"/></svg>',
     en: '<svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
         '<defs><clipPath id="pocha-uk-t"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath></defs>' +
         '<rect width="60" height="30" fill="#012169"/>' +
@@ -1481,7 +1483,7 @@
 
   function langBar() {
     var bar = el('div', 'lang-bar');
-    ['es', 'en'].forEach(function (code) {
+    ['es', 'gl', 'en'].forEach(function (code) {
       var btn = el('button', 'lang flag' + (code === lang ? ' on' : ''));
       btn.innerHTML = FLAGS[code];
       btn.title = DICT[code].label;
