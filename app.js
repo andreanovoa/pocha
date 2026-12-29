@@ -471,6 +471,12 @@
     root.appendChild(grid);
     root.appendChild(historyCard());
     root.appendChild(exportCard(finished));
+    if (!finished) {
+      // a mitad de partida, empezar otra queda al final / mid-game, starting another one stays at the bottom
+      var actions = el('div', 'actions');
+      actions.appendChild(newGameButton('ghost'));
+      root.appendChild(actions);
+    }
   }
 
   function roundCard(roundIdx) {
@@ -735,12 +741,34 @@
     return card;
   }
 
+  function newGameButton(cls) {
+    var btn = el('button', cls, t('newGameBtn'));
+    btn.type = 'button';
+    btn.addEventListener('click', function () {
+      var finished = game.results.length >= game.rounds.length;
+      var unsaved = finished && signedIn() && saving.status !== 'saving' &&
+        game.cloudRounds !== game.results.length;
+      if (game.results.length && !finished && !window.confirm(t('confirmNew'))) return;
+      if (unsaved && !window.confirm(t('confirmUnsaved'))) return;
+      drop(LS.game);
+      game = null;
+      draft = null;
+      render();
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    });
+    return btn;
+  }
+
   function winnerCard() {
     var card = el('section', 'card winner');
     var order = ranking(game);
     card.appendChild(el('div', 'trophy', '🏆'));
     card.appendChild(el('div', 'nm', order[0].name));
     card.appendChild(el('p', 'hint', t('winsWith', order[0].total)));
+    var actions = el('div', 'actions');
+    actions.appendChild(newGameButton('primary'));
+    card.appendChild(actions);
+    if (signedIn()) card.appendChild(cloudSaveRow());
     return card;
   }
 
@@ -829,18 +857,6 @@
     sheetBtn.type = 'button';
     sheetBtn.disabled = !game.results.length;
     actions.appendChild(sheetBtn);
-
-    var newBtn = el('button', 'ghost', t('newGameBtn'));
-    newBtn.type = 'button';
-    newBtn.addEventListener('click', function () {
-      if (game.results.length && !finished &&
-          !window.confirm(t('confirmNew'))) return;
-      drop(LS.game);
-      game = null;
-      draft = null;
-      render();
-    });
-    actions.appendChild(newBtn);
 
     card.appendChild(actions);
 

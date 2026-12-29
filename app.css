@@ -226,6 +226,7 @@ html.dark:root body {
 .pocha .banner.bad { border-color: var(--pocha-bad); color: var(--pocha-bad); }
 
 .pocha .winner { text-align: center; padding: 1.2rem 1rem; }
+.pocha .winner .actions { justify-content: center; }
 .pocha .winner .trophy { font-size: 2.2rem; }
 .pocha .winner .nm { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
 
