@@ -1389,11 +1389,12 @@
 
     var tabs = el('nav', 'tabs');
     var entries = [['game', 'tabGame']];
-    if (game && game.results) entries.push(['table', 'tabTable']);
     if (cloud.enabled) entries.push(['stats', 'tabStats']);
     entries.push(['docs', 'tabRules']);
+    // la tabla completa se abre desde la partida / the full table opens from the game
+    var current = view === 'table' ? 'game' : view;
     entries.forEach(function (entry) {
-      tabs.appendChild(viewLink('tab' + (entry[0] === view ? ' on' : ''), t(entry[1]), entry[0]));
+      tabs.appendChild(viewLink('tab' + (entry[0] === current ? ' on' : ''), t(entry[1]), entry[0]));
     });
     bar.appendChild(tabs);
 
