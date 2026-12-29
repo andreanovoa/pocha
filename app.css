@@ -137,7 +137,20 @@ html.dark:root body {
   background: var(--code-bg); border: 1px solid var(--border);
   font-size: 0.8rem; color: var(--secondary);
 }
-.pocha .chip.dealer { color: var(--tertiary); border-color: var(--tertiary); }
+
+/* Dealer and number of cards, large enough to read from across the table */
+.pocha .round-head.with-cards { flex-wrap: nowrap; align-items: center; justify-content: space-between; }
+.pocha .round-info { flex: 1 1 auto; min-width: 0; }
+.pocha .round-dealer { margin-top: 0.3rem; line-height: 1.15; }
+.pocha .round-dealer .label { display: block; font-size: 1.1rem; color: var(--secondary); }
+.pocha .round-dealer strong { font-size: 2.3rem; color: var(--tertiary); overflow-wrap: anywhere; }
+.pocha .round-cards {
+  flex: 0 0 auto; min-width: 7rem; padding: 0.5rem 0.9rem 0.6rem; text-align: center;
+  border: 2px solid var(--primary); border-radius: 12px; background: var(--code-bg);
+}
+.pocha .round-cards strong { display: block; font-size: 4.5rem; line-height: 1; color: var(--primary); font-variant-numeric: tabular-nums; }
+.pocha .round-cards .label { font-size: 1.2rem; font-weight: 600; color: var(--content); }
+.pocha .round-order { margin: 0 0 0.8rem; font-size: 0.9rem; color: var(--secondary); }
 
 .pocha .bids { display: grid; gap: 0.45rem; }
 .pocha .bid-row {
@@ -308,6 +321,9 @@ html.dark:root body {
 @media (max-width: 560px) {
   .pocha .round-head { gap: 0.35rem 0.8rem; }
   .pocha .round-head .big { font-size: 1.35rem; }
+  .pocha .round-dealer strong { font-size: 1.9rem; }
+  .pocha .round-cards { min-width: 6rem; padding: 0.4rem 0.6rem 0.5rem; }
+  .pocha .round-cards strong { font-size: 4rem; }
   .pocha .bid-row { gap: 0.4rem; padding: 0.3rem 0.4rem; }
   .pocha input[type=number] { width: 3.7rem; padding: 0.45rem 0.25rem; }
   .pocha .bids-head { font-size: 0.65rem; }

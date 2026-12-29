@@ -36,6 +36,8 @@ window.POCHA_I18N = {
     /* ronda */
     roundOf: function (i, total) { return 'Ronda ' + i + ' de ' + total; },
     cardsEach: function (n) { return n + (n === 1 ? ' carta' : ' cartas') + ' por jugador'; },
+    cardsUnit: function (n) { return n === 1 ? 'carta' : 'cartas'; },
+    dealsLabel: 'Reparte',
     dealsChip: function (name) { return 'Reparte ' + name; },
     rowOrder: 'Filas en orden de juego, desde la derecha del repartidor',
     colPlayer: 'Jugador',
@@ -208,6 +210,8 @@ window.POCHA_I18N = {
     /* round */
     roundOf: function (i, total) { return 'Round ' + i + ' of ' + total; },
     cardsEach: function (n) { return n + (n === 1 ? ' card' : ' cards') + ' per player'; },
+    cardsUnit: function (n) { return n === 1 ? 'card' : 'cards'; },
+    dealsLabel: 'Dealer',
     dealsChip: function (name) { return name + ' deals'; },
     rowOrder: 'Rows in playing order, from the right of the dealer',
     colPlayer: 'Player',

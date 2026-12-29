@@ -478,12 +478,24 @@
     var dealer = dealerOf(game, roundIdx);
     var card = el('section', 'card');
 
-    var head = el('div', 'round-head');
-    head.appendChild(el('span', 'big', t('roundOf', roundIdx + 1, game.rounds.length)));
-    head.appendChild(el('span', 'meta', t('cardsEach', cards)));
-    head.appendChild(el('span', 'chip dealer', t('dealsChip', game.players[dealer])));
-    head.appendChild(el('span', 'meta', t('rowOrder')));
+    var head = el('div', 'round-head with-cards');
+    var info = el('div', 'round-info');
+    info.appendChild(el('span', 'big', t('roundOf', roundIdx + 1, game.rounds.length)));
+    var deals = el('div', 'round-dealer');
+    deals.appendChild(el('span', 'label', t('dealsLabel')));
+    deals.appendChild(document.createTextNode(' '));
+    deals.appendChild(el('strong', null, game.players[dealer]));
+    info.appendChild(deals);
+    head.appendChild(info);
+    // número de cartas en grande, a la derecha / number of cards in large type, on the right
+    var deal = el('div', 'round-cards');
+    deal.title = t('cardsEach', cards);
+    deal.appendChild(el('strong', null, String(cards)));
+    deal.appendChild(document.createTextNode(' '));
+    deal.appendChild(el('span', 'label', t('cardsUnit', cards)));
+    head.appendChild(deal);
     card.appendChild(head);
+    card.appendChild(el('p', 'round-order', t('rowOrder')));
 
     var header = el('div', 'bids-head');
     header.appendChild(el('span', null, t('colPlayer')));
