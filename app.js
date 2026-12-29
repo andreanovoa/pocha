@@ -470,7 +470,6 @@
     grid.appendChild(standingsCard());
     root.appendChild(grid);
     root.appendChild(historyCard());
-    root.appendChild(exportCard(finished));
     if (!finished) {
       // a mitad de partida, empezar otra queda al final / mid-game, starting another one stays at the bottom
       var actions = el('div', 'actions');
@@ -829,7 +828,8 @@
     return new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
   }
 
-  function exportCard(finished) {
+  function exportCard() {
+    var finished = game.results.length >= game.rounds.length;
     var card = el('section', 'card');
     card.appendChild(el('h2', 'card-title', t('saveShare')));
 
@@ -860,7 +860,7 @@
 
     card.appendChild(actions);
 
-    if (cloud.enabled) card.appendChild(cloudSaveRow());
+    if (signedIn()) card.appendChild(cloudSaveRow());
 
     var details = el('details', 'sync');
     details.appendChild(el('summary', null, t('sheetsSection')));
@@ -950,17 +950,6 @@
 
   function cloudSaveRow() {
     var box = el('div', 'cloud-save');
-    if (!account.ready) {
-      box.appendChild(el('p', 'hint', t('connecting')));
-      return box;
-    }
-    if (!account.user) {
-      box.appendChild(el('p', 'hint', t('signInToSave')));
-      var go = el('div', 'actions');
-      go.appendChild(viewLink('button-link', t('goSignIn'), 'stats'));
-      box.appendChild(go);
-      return box;
-    }
     var saved = game.cloudRounds === game.results.length && game.results.length > 0;
     var row = el('div', 'actions');
     var btn = el('button', null, saving.status === 'saving' ? t('savingCloud') : t('saveCloud'));
@@ -1626,11 +1615,14 @@
     if (view === 'stats' && cloud.enabled) {
       captureSetup = null;
       statsView();
+      if (game && game.players && game.rounds) root.appendChild(exportCard());
       return;
     }
     if (view === 'table' && game && game.results) {
       captureSetup = null;
       root.appendChild(fullTableCard());
+      // sin cuentas no hay pestaña de estadísticas / without accounts there is no stats tab
+      if (!cloud.enabled) root.appendChild(exportCard());
       return;
     }
     if (game && game.players && game.rounds) renderGame();

@@ -66,7 +66,7 @@ window.POCHA_I18N = {
     winsWith: function (points) { return 'Gana la partida con ' + points + ' puntos.'; },
 
     /* exportación */
-    saveShare: 'Guardar y compartir',
+    saveShare: 'Guardar y compartir la partida actual',
     downloadCsv: 'Descargar CSV',
     sendSheets: 'Enviar a Google Sheets',
     newGameBtn: 'Partida nueva',
@@ -74,7 +74,7 @@ window.POCHA_I18N = {
     confirmUnsaved: 'Esta partida no se ha guardado en tu cuenta. ¿Empezar otra y perderla?',
     sheetsSection: 'Conexión con Google Sheets',
     sheetsUrlLabel: 'URL de la aplicación web de Apps Script',
-    sheetsUrlHint: 'La URL se guarda en este dispositivo. Las instrucciones para crear la hoja están más abajo.',
+    sheetsUrlHint: 'La URL se guarda en este dispositivo. Los pasos para crear la hoja están en la pestaña Instrucciones.',
     sheetsNeedUrl: 'Añade primero la URL de la aplicación web de Apps Script.',
     sheetsSending: 'Enviando la partida…',
     sheetsSent: 'Partida enviada a la hoja de cálculo. Compruébala para confirmar que la fila aparece.',
@@ -93,8 +93,6 @@ window.POCHA_I18N = {
     signInPrivacy: 'Sólo se guardan tu correo, tu nombre y las partidas que guardes. Nadie más puede verlas.',
     signedInAs: function (who) { return 'Has entrado como ' + who; },
     signOut: 'Salir',
-    signInToSave: 'Entra en tu cuenta para guardar esta partida y sumarla a tus estadísticas.',
-    goSignIn: 'Entrar',
     saveCloud: 'Guardar en mi cuenta',
     savingCloud: 'Guardando…',
     savedCloud: function (who) { return 'Partida guardada en la cuenta de ' + who + '.'; },
@@ -156,7 +154,7 @@ window.POCHA_I18N = {
       { p: 'El marcador se puede instalar como una aplicación. En un iPad o un iPhone, abre la página en Safari, pulsa el botón de compartir y elige <strong>Añadir a pantalla de inicio</strong>. En Android, abre la página en Chrome, pulsa el menú ⋮ y elige <strong>Instalar aplicación</strong> o <strong>Añadir a pantalla de inicio</strong>. La aplicación se abre a pantalla completa, funciona sin conexión una vez abierta por primera vez, se actualiza sola y mantiene la pantalla encendida mientras hay una partida en juego. En una tablet, las apuestas y las bazas se anotan con los botones − y +, y en horizontal el marcador aparece al lado de la ronda.' },
 
       { h2: 'Cuentas y estadísticas' },
-      { p: 'Para jugar no hace falta cuenta. Quien quiera guardar sus partidas puede entrar en <em>Estadísticas</em> con su cuenta de Google o con un enlace que llega por correo. Al terminar una partida con la sesión iniciada, se guarda sola en la cuenta; una partida a medias se guarda con el botón <em>guardar en mi cuenta</em> y se puede abrir después en otro dispositivo para seguirla.' },
+      { p: 'Para jugar no hace falta cuenta. Quien quiera guardar sus partidas puede entrar en <em>Estadísticas</em> con su cuenta de Google o con un enlace que llega por correo. Al terminar una partida con la sesión iniciada, se guarda sola en la cuenta; una partida a medias se guarda con el botón <em>guardar en mi cuenta</em>, en la pestaña de estadísticas, y se puede abrir después en otro dispositivo para seguirla.' },
       { p: 'La pestaña de estadísticas suma todas las partidas terminadas de la cuenta y muestra, por jugador, las partidas jugadas, las victorias, los puntos medios por partida, la mejor puntuación, el porcentaje de rondas en las que acertó la apuesta y en cuántas de las falladas se quedó corto o se pasó. Cada cuenta sólo ve sus propias partidas.' },
 
       { h2: 'Nombres guardados' },
@@ -168,10 +166,10 @@ window.POCHA_I18N = {
         'Crea una hoja de cálculo en Google Sheets con dos pestañas, <code>Partidas</code> y <code>Clasificación</code>.',
         'Abre <strong>Extensiones → Apps Script</strong> y pega el código siguiente.',
         'Pulsa <strong>Implementar → Nueva implementación</strong>, elige el tipo <strong>Aplicación web</strong>, ejecuta la aplicación como tu cuenta y da acceso a <strong>Cualquier usuario</strong>.',
-        'Copia la URL que termina en <code>/exec</code> y pégala en <strong>Conexión con Google Sheets</strong>, dentro del marcador.'
+        'Copia la URL que termina en <code>/exec</code> y pégala en <strong>Conexión con Google Sheets</strong>, en la pestaña de estadísticas.'
       ] },
       { code: 'apps-script' },
-      { p: 'La pestaña <code>Partidas</code> guarda una fila por jugador y partida, y la pestaña <code>Clasificación</code> se recalcula en cada envío con las partidas jugadas, las victorias y los puntos acumulados por nombre. El navegador envía los datos sin leer la respuesta, por lo que conviene comprobar en la hoja que la partida ha llegado. Mientras tanto, el botón <em>descargar CSV</em> guarda el marcador completo en el dispositivo.' }
+      { p: 'La pestaña <code>Partidas</code> guarda una fila por jugador y partida, y la pestaña <code>Clasificación</code> se recalcula en cada envío con las partidas jugadas, las victorias y los puntos acumulados por nombre. El navegador envía los datos sin leer la respuesta, por lo que conviene comprobar en la hoja que la partida ha llegado. Mientras tanto, el botón <em>descargar CSV</em>, en la misma pestaña de estadísticas, guarda el marcador completo en el dispositivo.' }
     ]
   },
 
@@ -241,7 +239,7 @@ window.POCHA_I18N = {
     winsWith: function (points) { return 'Wins the game with ' + points + ' points.'; },
 
     /* export */
-    saveShare: 'Save and share',
+    saveShare: 'Save and share the current game',
     downloadCsv: 'Download CSV',
     sendSheets: 'Send to Google Sheets',
     newGameBtn: 'New game',
@@ -249,7 +247,7 @@ window.POCHA_I18N = {
     confirmUnsaved: 'This game has not been saved to your account. Start another one and lose it?',
     sheetsSection: 'Google Sheets connection',
     sheetsUrlLabel: 'Apps Script web app URL',
-    sheetsUrlHint: 'The URL is kept on this device. The steps to create the spreadsheet are below.',
+    sheetsUrlHint: 'The URL is kept on this device. The steps to create the spreadsheet are in the instructions tab.',
     sheetsNeedUrl: 'Add the Apps Script web app URL first.',
     sheetsSending: 'Sending the game…',
     sheetsSent: 'Game sent to the spreadsheet. Check the sheet to confirm that the row is there.',
@@ -268,8 +266,6 @@ window.POCHA_I18N = {
     signInPrivacy: 'Only your email, your name and the games you save are stored. Nobody else can see them.',
     signedInAs: function (who) { return 'Signed in as ' + who; },
     signOut: 'Sign out',
-    signInToSave: 'Sign in to save this game and add it to your statistics.',
-    goSignIn: 'Sign in',
     saveCloud: 'Save to my account',
     savingCloud: 'Saving…',
     savedCloud: function (who) { return 'Game saved to the account of ' + who + '.'; },
@@ -331,7 +327,7 @@ window.POCHA_I18N = {
       { p: 'The scoreboard can be installed as an app. On an iPad or an iPhone, open the page in Safari, tap the share button and choose <strong>Add to Home Screen</strong>. On Android, open the page in Chrome, tap the ⋮ menu and choose <strong>Install app</strong> or <strong>Add to Home screen</strong>. The app opens full screen, works offline once it has been opened for the first time, updates itself and keeps the screen on while a game is in progress. On a tablet, the bids and the tricks are entered with the − and + buttons, and in landscape the scoreboard sits next to the round.' },
 
       { h2: 'Accounts and statistics' },
-      { p: 'No account is needed to play. Anyone who wants to keep their games can sign in under <em>Stats</em> with their Google account or with a link sent by email. When a game ends while signed in, it is saved to the account on its own; an unfinished game is saved with the <em>save to my account</em> button and can be opened later on another device to carry on with it.' },
+      { p: 'No account is needed to play. Anyone who wants to keep their games can sign in under <em>Stats</em> with their Google account or with a link sent by email. When a game ends while signed in, it is saved to the account on its own; an unfinished game is saved with the <em>save to my account</em> button in the stats tab and can be opened later on another device to carry on with it.' },
       { p: 'The stats tab adds up every finished game in the account and shows, for each player, the games played, the wins, the average points per game, the best score, the share of rounds in which they met their bid, and how many of the missed ones fell short or went over. Each account only sees its own games.' },
 
       { h2: 'Saved names' },
@@ -343,10 +339,10 @@ window.POCHA_I18N = {
         'Create a spreadsheet in Google Sheets with two tabs, <code>Partidas</code> and <code>Clasificación</code>.',
         'Open <strong>Extensions → Apps Script</strong> and paste the code below.',
         'Press <strong>Deploy → New deployment</strong>, choose the <strong>Web app</strong> type, run the app as your own account and give access to <strong>Anyone</strong>.',
-        'Copy the URL that ends in <code>/exec</code> and paste it into <strong>Google Sheets connection</strong>, inside the scoreboard.'
+        'Copy the URL that ends in <code>/exec</code> and paste it into <strong>Google Sheets connection</strong>, in the stats tab.'
       ] },
       { code: 'apps-script' },
-      { p: 'The <code>Partidas</code> tab keeps one row per player and game, and the <code>Clasificación</code> tab is recomputed on every upload with the games played, the wins and the points accumulated per name. The browser sends the data without reading the answer, so it is worth checking in the spreadsheet that the game has arrived. In the meantime, the <em>download CSV</em> button keeps the full scoreboard on the device.' }
+      { p: 'The <code>Partidas</code> tab keeps one row per player and game, and the <code>Clasificación</code> tab is recomputed on every upload with the games played, the wins and the points accumulated per name. The browser sends the data without reading the answer, so it is worth checking in the spreadsheet that the game has arrived. In the meantime, the <em>download CSV</em> button, also in the stats tab, keeps the full scoreboard on the device.' }
     ]
   },
 
