@@ -507,11 +507,13 @@
     var order = [];
     for (var k = 1; k <= game.players.length; k++) order.push((dealer + k) % game.players.length);
 
-    order.forEach(function (p) {
+    order.forEach(function (p, i) {
       var row = el('div', 'bid-row' + (p === dealer ? ' is-dealer' : ''));
       row.appendChild(el('div', 'who', game.players[p]));
-      row.appendChild(numberInput(cards, draft.bids, p));
-      row.appendChild(numberInput(cards, draft.won, p));
+      // "siguiente" baja por la columna: primero todas las apuestas, después todas las bazas
+      // "next" goes down the column: every bid first, then every trick count
+      row.appendChild(numberInput(cards, draft.bids, p, i + 1));
+      row.appendChild(numberInput(cards, draft.won, p, order.length + i + 1));
       box.appendChild(row);
     });
     card.appendChild(box);
@@ -526,6 +528,7 @@
     var actions = el('div', 'actions');
     var confirmBtn = el('button', 'primary', t('saveRound'));
     confirmBtn.type = 'button';
+    confirmBtn.tabIndex = 2 * order.length + 1;
     actions.appendChild(confirmBtn);
     if (game.results.length > 0) {
       var undoBtn = el('button', 'ghost', t('undoRound'));
@@ -571,6 +574,13 @@
     }
 
     box.addEventListener('input', refresh);
+    box.addEventListener('keydown', function (event) {
+      if (event.key !== 'Enter' || event.target.tagName !== 'INPUT') return;
+      event.preventDefault();
+      var next = card.querySelector('[tabindex="' + (event.target.tabIndex + 1) + '"]');
+      if (next && !next.disabled) next.focus();
+      else event.target.blur();
+    });
     refresh();
 
     confirmBtn.addEventListener('click', function () {
@@ -592,13 +602,15 @@
     return card;
   }
 
-  function numberInput(max, store, index) {
+  function numberInput(max, store, index, position) {
     var wrap = el('span', 'stepper');
     var input = el('input');
     input.type = 'number';
     input.min = '0';
     input.max = String(max);
     input.inputMode = 'numeric';
+    input.enterKeyHint = 'next';
+    input.tabIndex = position;
     input.value = store[index] === null ? '' : String(store[index]);
     input.addEventListener('input', function () {
       if (input.value === '') { store[index] = null; return; }

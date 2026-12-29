@@ -1,6 +1,6 @@
 /* Pocha — service worker: la app abre sin conexión y se actualiza sola. */
 /* Pocha — service worker: the app opens offline and updates itself. */
-var CACHE = 'pocha-v3';
+var CACHE = 'pocha-v4';
 var SHELL = [
   '/pocha/',
   '/pocha/app.css',
