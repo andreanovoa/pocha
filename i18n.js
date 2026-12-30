@@ -180,9 +180,9 @@ window.POCHA_I18N = {
     themeDark: 'Cambiar ao modo escuro',
     themeLight: 'Cambiar ao modo claro',
     fullTable: 'Ver a táboa completa',
-    roundsDone: function (played, total) { return played + ' de ' + total + (total === 1 ? ' rolda xogada' : ' roldas xogadas'); },
+    roundsDone: function (played, total) { return played + ' de ' + total + (total === 1 ? ' ronda xogada' : ' rondas xogadas'); },
     shortCards: 'Cartas',
-    fullTableLegend: 'Todas as roldas da partida. A aposta de quen reparte vai en cor, e as roldas que faltan aparecen en gris cun punto nesa mesma columna. A: aposta · B: bazas · Pts: puntos da rolda · Tot: acumulado.',
+    fullTableLegend: 'Todas as rondas da partida. A aposta de quen reparte vai en cor, e as rondas que faltan aparecen en gris cun punto nesa mesma columna. A: aposta · B: bazas · Pts: puntos da ronda · Tot: acumulado.',
     backToGame: 'Volver á partida',
     printTable: 'Imprimir',
 
@@ -191,21 +191,21 @@ window.POCHA_I18N = {
     playersLabel: 'Xogadores',
     dealsFirst: 'Reparte primeiro',
     drawDealer: 'Sortear quen reparte',
-    repeatLong: 'Repetir roldas longas',
-    seatHint: 'Escribe os nomes na orde da mesa, comezando por quen queiras e seguindo cara á dereita, no sentido contrario ás agullas do reloxo. As roldas anótanse nesa mesma orde. O dado sortea quen reparte a primeira man.',
+    repeatLong: 'Repetir rondas longas',
+    seatHint: 'Escribe os nomes na orde da mesa, comezando por quen queiras e seguindo cara á dereita, no sentido contrario ás agullas do reloxo. As rondas anótanse nesa mesma orde. O dado sortea quen reparte a primeira man.',
     seatLabel: 'Orde da mesa',
     playerN: function (i) { return 'Xogador ' + i; },
     rosterHint: 'Nomes gardados neste dispositivo. Preme un para engadilo ao primeiro oco libre.',
     preview: function (n, maxCards, rounds) {
       return n + ' xogadores, ' + maxCards + ' cartas como máximo por man e ' +
-        rounds + (rounds === 1 ? ' rolda' : ' roldas') + ' en total.';
+        rounds + (rounds === 1 ? ' ronda' : ' rondas') + ' en total.';
     },
     start: 'Comezar a partida',
     forget: 'Borrar os nomes gardados',
     confirmForget: 'Queres borrar os nomes gardados neste dispositivo?',
 
-    /* rolda */
-    roundOf: function (i, total) { return 'Rolda ' + i + ' de ' + total; },
+    /* ronda */
+    roundOf: function (i, total) { return 'Ronda ' + i + ' de ' + total; },
     cardsEach: function (n) { return n + (n === 1 ? ' carta' : ' cartas') + ' por xogador'; },
     cardsUnit: function (n) { return n === 1 ? 'carta' : 'cartas'; },
     dealsLabel: 'Reparte',
@@ -214,26 +214,26 @@ window.POCHA_I18N = {
     colPlayer: 'Xogador',
     colBid: 'Aposta',
     colTricks: 'Bazas',
-    saveRound: 'Gardar a rolda',
-    undoRound: 'Desfacer a rolda anterior',
+    saveRound: 'Gardar a ronda',
+    undoRound: 'Desfacer a ronda anterior',
     bidsMissing: 'Faltan apostas por anotar',
     bidsSum: function (sum, cards) { return 'Apostas: ' + sum + ' de ' + cards; },
-    bidsTie: function (cards) { return 'As apostas suman ' + cards + ', igual que as cartas da man. Quen reparte ten que cambiar a súa aposta: a rolda non se pode gardar así.'; },
+    bidsTie: function (cards) { return 'As apostas suman ' + cards + ', igual que as cartas da man. Quen reparte ten que cambiar a súa aposta: a ronda non se pode gardar así.'; },
     tricksSum: function (sum, cards) { return 'bazas: ' + sum + ' de ' + cards; },
-    tricksCheck: function (sum, cards) { return 'Revisa as bazas anotadas: suman ' + sum + ' e a man ten ' + cards + ' ' + (cards === 1 ? 'carta' : 'cartas') + '. A rolda non se garda ata que cadren.'; },
+    tricksCheck: function (sum, cards) { return 'Revisa as bazas anotadas: suman ' + sum + ' e a man ten ' + cards + ' ' + (cards === 1 ? 'carta' : 'cartas') + '. A ronda non se garda ata que cadren.'; },
 
     /* marcador */
     standings: 'Marcador',
     pointsUnit: ' pts',
-    hitsOf: function (hits, played) { return hits + ' de ' + played + (played === 1 ? ' rolda acertada' : ' roldas acertadas'); },
-    standingsLegend: 'Puntos acumulados, roldas acertadas e cambio da última rolda.',
-    playedRounds: 'Roldas xogadas',
-    noRounds: 'Aínda non hai roldas anotadas.',
+    hitsOf: function (hits, played) { return hits + ' de ' + played + (played === 1 ? ' ronda acertada' : ' rondas acertadas'); },
+    standingsLegend: 'Puntos acumulados, rondas acertadas e cambio da última ronda.',
+    playedRounds: 'Rondas xogadas',
+    noRounds: 'Aínda non hai rondas anotadas.',
     shortBid: 'A',
     shortTricks: 'B',
     shortPoints: 'Pts',
     shortTotal: 'Tot',
-    tableLegend: 'A: aposta · B: bazas gañadas · Pts: puntos da rolda · Tot: acumulado. A aposta de quen reparte cada rolda vai en cor.',
+    tableLegend: 'A: aposta · B: bazas gañadas · Pts: puntos da ronda · Tot: acumulado. A aposta de quen reparte cada ronda vai en cor.',
     winsWith: function (points) { return 'Gaña a partida con ' + points + ' puntos.'; },
 
     /* exportación */
@@ -274,7 +274,7 @@ window.POCHA_I18N = {
     statsFailed: function (code) { return 'Non se puideron cargar as partidas (' + (code || 'erro') + ').'; },
     retry: 'Tentar de novo',
     statsEmpty: 'Aínda non hai partidas rematadas na túa conta. As estatísticas aparecen ao rematar a primeira.',
-    statsSummary: function (games, rounds) { return games + (games === 1 ? ' partida rematada' : ' partidas rematadas') + ' e ' + rounds + (rounds === 1 ? ' rolda' : ' roldas') + '.'; },
+    statsSummary: function (games, rounds) { return games + (games === 1 ? ' partida rematada' : ' partidas rematadas') + ' e ' + rounds + (rounds === 1 ? ' ronda' : ' rondas') + '.'; },
     colGames: 'Partidas',
     colWins: 'Vitorias',
     colWinRate: '% vit.',
@@ -282,7 +282,7 @@ window.POCHA_I18N = {
     colBest: 'Mellor',
     colHitRate: '% acertos',
     colMiss: 'Fallos',
-    statsLegend: 'Só contan as partidas rematadas. Media: puntos por partida · Mellor: mellor puntuación · % acertos: roldas nas que fixo xusto o que apostou · Fallos: ↑ roldas nas que fixo menos bazas das apostadas, ↓ roldas nas que fixo máis. Os nomes agrúpanse sen distinguir maiúsculas nin tiles.',
+    statsLegend: 'Só contan as partidas rematadas. Media: puntos por partida · Mellor: mellor puntuación · % acertos: rondas nas que fixo xusto o que apostou · Fallos: ↑ rondas nas que fixo menos bazas das apostadas, ↓ rondas nas que fixo máis. Os nomes agrúpanse sen distinguir maiúsculas nin tiles.',
     gamesTitle: 'Partidas gardadas',
     gamesEmpty: 'Non hai partidas gardadas.',
     unfinished: function (played, total) { return 'A medias · ' + played + ' de ' + total; },
@@ -292,15 +292,15 @@ window.POCHA_I18N = {
     confirmDelete: 'Queres borrar esta partida da túa conta? Non se pode desfacer.',
     confirmReplace: 'Hai unha partida a medias no marcador. Queres cambiala pola partida gardada?',
 
-    csvHeaders: { round: 'Rolda', cards: 'Cartas', deals: 'Reparte', bid: 'aposta', tricks: 'bazas', points: 'puntos', total: 'total', totalRow: 'Total' },
+    csvHeaders: { round: 'Ronda', cards: 'Cartas', deals: 'Reparte', bid: 'aposta', tricks: 'bazas', points: 'puntos', total: 'total', totalRow: 'Total' },
 
     /* documentación */
     docs: [
       { h2: 'Como se xoga' },
-      { p: 'A pocha xógase coa baralla española de 40 cartas, do 1 ao 7 máis sota, cabalo e rei. En cada rolda repártese o mesmo número de cartas a cada xogador, cada un aposta cantas bazas cre que vai gañar e despois xógase a man. O número máximo de cartas por man é 40 dividido entre o número de xogadores, redondeado cara abaixo.' },
-      { p: 'As roldas soben dunha carta ata o máximo, a man longa xógase tantas veces como xogadores hai, e despois baixan de novo ata unha carta. A opción <em>repetir roldas longas</em> multiplica esas mans longas polo número de xogadores: 9 mans de 13 cartas con 3 xogadores e 16 mans de 10 con 4. Así cada xogador reparte unha man longa en cada volta.' },
-      { p: 'Comeza a rolda o xogador que está á dereita de quen reparte: é o primeiro en apostar e o primeiro en saír. As apostas e as bazas seguen desde aí a orde da mesa, e quen reparte pecha a volta.' },
-      { p: 'Quen reparte aposta o último, e o total das apostas non pode coincidir co número de cartas da man, así que polo menos un xogador falla. Ao anotar a última aposta, o marcador avisa en vermello se a suma coincide e non deixa gardar a rolda, porque esa man non pode darse. Coas bazas, avisa en ámbar se non suman as cartas da man, e tampouco deixa gardar ata que se corrixan.' },
+      { p: 'A pocha xógase coa baralla española de 40 cartas, do 1 ao 7 máis sota, cabalo e rei. En cada ronda repártese o mesmo número de cartas a cada xogador, cada un aposta cantas bazas cre que vai gañar e despois xógase a man. O número máximo de cartas por man é 40 dividido entre o número de xogadores, redondeado cara abaixo.' },
+      { p: 'As rondas soben dunha carta ata o máximo, a man longa xógase tantas veces como xogadores hai, e despois baixan de novo ata unha carta. A opción <em>repetir rondas longas</em> multiplica esas mans longas polo número de xogadores: 9 mans de 13 cartas con 3 xogadores e 16 mans de 10 con 4. Así cada xogador reparte unha man longa en cada volta.' },
+      { p: 'Comeza a ronda o xogador que está á dereita de quen reparte: é o primeiro en apostar e o primeiro en saír. As apostas e as bazas seguen desde aí a orde da mesa, e quen reparte pecha a volta.' },
+      { p: 'Quen reparte aposta o último, e o total das apostas non pode coincidir co número de cartas da man, así que polo menos un xogador falla. Ao anotar a última aposta, o marcador avisa en vermello se a suma coincide e non deixa gardar a ronda, porque esa man non pode darse. Coas bazas, avisa en ámbar se non suman as cartas da man, e tampouco deixa gardar ata que se corrixan.' },
 
       { h2: 'Que cartas mandan' },
       { p: 'Dentro dun mesmo pau, a orde de maior a menor é o ás, o tres, o rei, o cabalo, a sota e despois o sete, o seis, o cinco, o catro e o dous.' },
@@ -313,20 +313,20 @@ window.POCHA_I18N = {
 
       { h2: 'Puntuación' },
       { table: { head: ['Resultado', 'Puntos'], rows: [['Acerta a aposta', '10 + 5 × aposta'], ['Falla a aposta', '−5 × diferenza entre aposta e bazas']] } },
-      { p: 'Acertar unha aposta de cero vale 10 puntos, e acertar unha aposta de tres vale 25. Gaña a partida quen acumula máis puntos despois da última rolda.' },
+      { p: 'Acertar unha aposta de cero vale 10 puntos, e acertar unha aposta de tres vale 25. Gaña a partida quen acumula máis puntos despois da última ronda.' },
 
       { h2: 'Orde da mesa' },
-      { p: 'Os nomes escríbense na orde na que sentan os xogadores, comezando por calquera deles e seguindo cara á dereita, é dicir, no sentido contrario ás agullas do reloxo. A pantalla de configuración mostra esa orde mentres se escriben os nomes, e o marcador reutilízaa en cada rolda: as filas aparecen na orde de xogo, desde a dereita de quen reparte ata quen reparte, que aposta o último. Anotar nesa orde evita buscar cada xogador na lista. A tecla <em>seguinte</em> do teclado baixa pola columna: primeiro as apostas de todos e, despois de xogar a man, as bazas.' },
+      { p: 'Os nomes escríbense na orde na que sentan os xogadores, comezando por calquera deles e seguindo cara á dereita, é dicir, no sentido contrario ás agullas do reloxo. A pantalla de configuración mostra esa orde mentres se escriben os nomes, e o marcador reutilízaa en cada ronda: as filas aparecen na orde de xogo, desde a dereita de quen reparte ata quen reparte, que aposta o último. Anotar nesa orde evita buscar cada xogador na lista. A tecla <em>seguinte</em> do teclado baixa pola columna: primeiro as apostas de todos e, despois de xogar a man, as bazas.' },
 
       { h2: 'Sorteo de quen reparte' },
-      { p: 'O botón co dado, a carón de <em>reparte primeiro</em>, elixe ao chou quen reparte a primeira man. O sorteo percorre os nomes e detense no elixido. Cada xogador ten a mesma probabilidade de saír: o número tómase do xerador criptográfico do navegador e descártanse os valores que caen fóra do último bloque completo, de xeito que o resto non favorece os primeiros nomes da lista. A partir desa man, a quenda de repartir avanza unha posición por rolda na orde da mesa.' },
+      { p: 'O botón co dado, a carón de <em>reparte primeiro</em>, elixe ao chou quen reparte a primeira man. O sorteo percorre os nomes e detense no elixido. Cada xogador ten a mesma probabilidade de saír: o número tómase do xerador criptográfico do navegador e descártanse os valores que caen fóra do último bloque completo, de xeito que o resto non favorece os primeiros nomes da lista. A partir desa man, a quenda de repartir avanza unha posición por ronda na orde da mesa.' },
 
       { h2: 'Instalar nunha tableta ou nun móbil' },
-      { p: 'O marcador pódese instalar como unha aplicación. Nun iPad ou nun iPhone, abre a páxina en Safari, preme o botón de compartir e elixe <strong>Añadir a pantalla de inicio</strong>. En Android, abre a páxina en Chrome, preme o menú ⋮ e elixe <strong>Instalar aplicación</strong> ou <strong>Añadir a pantalla de inicio</strong>. A aplicación ábrese a pantalla completa, funciona sen conexión unha vez aberta por primeira vez, actualízase soa e mantén a pantalla acesa mentres hai unha partida en xogo. Nunha tableta, as apostas e as bazas anótanse cos botóns − e +, e en horizontal o marcador aparece ao lado da rolda.' },
+      { p: 'O marcador pódese instalar como unha aplicación. Nun iPad ou nun iPhone, abre a páxina en Safari, preme o botón de compartir e elixe <strong>Añadir a pantalla de inicio</strong>. En Android, abre a páxina en Chrome, preme o menú ⋮ e elixe <strong>Instalar aplicación</strong> ou <strong>Añadir a pantalla de inicio</strong>. A aplicación ábrese a pantalla completa, funciona sen conexión unha vez aberta por primeira vez, actualízase soa e mantén a pantalla acesa mentres hai unha partida en xogo. Nunha tableta, as apostas e as bazas anótanse cos botóns − e +, e en horizontal o marcador aparece ao lado da ronda.' },
 
       { h2: 'Contas e estatísticas' },
       { p: 'Para xogar non fai falta conta. Quen queira gardar as súas partidas pode entrar en <em>Estatísticas</em> coa súa conta de Google ou cunha ligazón que chega por correo. Ao rematar unha partida coa sesión iniciada, gárdase soa na conta; unha partida a medias gárdase co botón <em>gardar na miña conta</em>, na lapela de estatísticas, e pódese abrir despois noutro dispositivo para seguila.' },
-      { p: 'A lapela de estatísticas suma todas as partidas rematadas da conta e mostra, por xogador, as partidas xogadas, as vitorias, os puntos medios por partida, a mellor puntuación, a porcentaxe de roldas nas que acertou a aposta e en cantas das falladas quedou curto ou se pasou. Cada conta só ve as súas propias partidas.' },
+      { p: 'A lapela de estatísticas suma todas as partidas rematadas da conta e mostra, por xogador, as partidas xogadas, as vitorias, os puntos medios por partida, a mellor puntuación, a porcentaxe de rondas nas que acertou a aposta e en cantas das falladas quedou curto ou se pasou. Cada conta só ve as súas propias partidas.' },
 
       { h2: 'Nomes gardados' },
       { p: 'Os nomes dos xogadores gárdanse no navegador deste dispositivo, xunto coa última aliñación e a partida en curso. Ao volver abrir a páxina aparecen como suxestións e como botóns de acceso rápido, e unha partida a medias recupérase tal e como se deixou. O botón <em>borrar os nomes gardados</em> elimina a lista.' },
