@@ -73,7 +73,7 @@ window.POCHA_I18N = {
     confirmUnsaved: 'Esta partida no se ha guardado en tu cuenta. ¿Empezar otra y perderla?',
     sheetsSection: 'Conexión con Google Sheets',
     sheetsUrlLabel: 'URL de la aplicación web de Apps Script',
-    sheetsUrlHint: 'La URL se guarda en este dispositivo. Los pasos para crear la hoja están en la pestaña Cómo jugar.',
+    sheetsUrlHint: 'La URL se guarda en este dispositivo.',
     sheetsNeedUrl: 'Añade primero la URL de la aplicación web de Apps Script.',
     sheetsSending: 'Enviando la partida…',
     sheetsSent: 'Partida enviada a la hoja de cálculo. Compruébala para confirmar que la fila aparece.',
@@ -157,18 +157,7 @@ window.POCHA_I18N = {
       { p: 'La pestaña de estadísticas suma todas las partidas terminadas de la cuenta y muestra, por jugador, las partidas jugadas, las victorias, los puntos medios por partida, la mejor puntuación, el porcentaje de rondas en las que acertó la apuesta y en cuántas de las falladas se quedó corto o se pasó. Cada cuenta sólo ve sus propias partidas.' },
 
       { h2: 'Nombres guardados' },
-      { p: 'Los nombres de los jugadores se guardan en el navegador de este dispositivo, junto con la última alineación y la partida en curso. Al volver a abrir la página aparecen como sugerencias y como botones de acceso rápido, y una partida a medias se recupera tal y como se dejó. El botón <em>borrar nombres guardados</em> elimina la lista.' },
-
-      { h2: 'Conexión con Google Sheets' },
-      { p: 'El marcador envía la partida terminada a una hoja de cálculo a través de una aplicación web de Apps Script, que es el puente entre una página estática y Google Sheets. La configuración se hace una sola vez.' },
-      { ol: [
-        'Crea una hoja de cálculo en Google Sheets con dos pestañas, <code>Partidas</code> y <code>Clasificación</code>.',
-        'Abre <strong>Extensiones → Apps Script</strong> y pega el código siguiente.',
-        'Pulsa <strong>Implementar → Nueva implementación</strong>, elige el tipo <strong>Aplicación web</strong>, ejecuta la aplicación como tu cuenta y da acceso a <strong>Cualquier usuario</strong>.',
-        'Copia la URL que termina en <code>/exec</code> y pégala en <strong>Conexión con Google Sheets</strong>, en la pestaña de estadísticas.'
-      ] },
-      { code: 'apps-script' },
-      { p: 'La pestaña <code>Partidas</code> guarda una fila por jugador y partida, y la pestaña <code>Clasificación</code> se recalcula en cada envío con las partidas jugadas, las victorias y los puntos acumulados por nombre. El navegador envía los datos sin leer la respuesta, por lo que conviene comprobar en la hoja que la partida ha llegado. Mientras tanto, el botón <em>descargar CSV</em>, en la misma pestaña de estadísticas, guarda el marcador completo en el dispositivo.' }
+      { p: 'Los nombres de los jugadores se guardan en el navegador de este dispositivo, junto con la última alineación y la partida en curso. Al volver a abrir la página aparecen como sugerencias y como botones de acceso rápido, y una partida a medias se recupera tal y como se dejó. El botón <em>borrar nombres guardados</em> elimina la lista.' }
     ]
   },
 
@@ -245,7 +234,7 @@ window.POCHA_I18N = {
     confirmUnsaved: 'Esta partida non se gardou na túa conta. Queres comezar outra e perdela?',
     sheetsSection: 'Conexión con Google Sheets',
     sheetsUrlLabel: 'URL da aplicación web de Apps Script',
-    sheetsUrlHint: 'O URL gárdase neste dispositivo. Os pasos para crear a folla están na lapela Como xogar.',
+    sheetsUrlHint: 'O URL gárdase neste dispositivo.',
     sheetsNeedUrl: 'Engade primeiro o URL da aplicación web de Apps Script.',
     sheetsSending: 'Enviando a partida…',
     sheetsSent: 'Partida enviada á folla de cálculo. Compróbaa para confirmar que aparece a fila.',
@@ -305,11 +294,11 @@ window.POCHA_I18N = {
       { h2: 'Que cartas mandan' },
       { p: 'Dentro dun mesmo pau, a orde de maior a menor é o ás, o tres, o rei, o cabalo, a sota e despois o sete, o seis, o cinco, o catro e o dous.' },
       { ranks: ['Ás', '3', 'Rei', 'Cabalo', 'Sota', '7', '6', '5', '4', '2'] },
-      { p: 'Así, o ás gáñalles a todas as cartas do seu pau e o dous perde con todas. O triunfo gáñalle a calquera carta dos demais paus, mesmo a un ás.' },
+      { p: 'Así, o ás gáñalles a todas as cartas do seu pau e o dous perde con todas. O trunfo gáñalle a calquera carta dos demais paus, mesmo a un ás.' },
 
       { h2: 'Asistir, subir, fallar e aforrar' },
-      { p: 'Hai que asistir e subir. Se quen sae bota ouros, tes que botar un ouro máis grande; se non tes ningún máis grande, botas un ouro máis pequeno; e se non tes ouros, botas triunfo, que é fallar a baza.' },
-      { p: 'Se a baza xa vai fallada, un xogador que non ten o pau de saída e ten triunfo, pero non pode superar o triunfo que está na mesa, pode aforrar, é dicir, descartarse doutro pau en lugar de gastar o triunfo.' },
+      { p: 'Hai que asistir e subir. Se quen sae bota ouros, tes que botar un ouro máis grande; se non tes ningún máis grande, botas un ouro máis pequeno; e se non tes ouros, botas trunfo, que é fallar a baza.' },
+      { p: 'Se a baza xa vai fallada, un xogador que non ten o pau de saída e ten trunfo, pero non pode superar o trunfo que está na mesa, pode aforrar, é dicir, descartarse doutro pau en lugar de gastar o trunfo.' },
 
       { h2: 'Puntuación' },
       { table: { head: ['Resultado', 'Puntos'], rows: [['Acerta a aposta', '10 + 5 × aposta'], ['Falla a aposta', '−5 × diferenza entre aposta e bazas']] } },
@@ -329,18 +318,7 @@ window.POCHA_I18N = {
       { p: 'A lapela de estatísticas suma todas as partidas rematadas da conta e mostra, por xogador, as partidas xogadas, as vitorias, os puntos medios por partida, a mellor puntuación, a porcentaxe de rondas nas que acertou a aposta e en cantas das falladas quedou curto ou se pasou. Cada conta só ve as súas propias partidas.' },
 
       { h2: 'Nomes gardados' },
-      { p: 'Os nomes dos xogadores gárdanse no navegador deste dispositivo, xunto coa última aliñación e a partida en curso. Ao volver abrir a páxina aparecen como suxestións e como botóns de acceso rápido, e unha partida a medias recupérase tal e como se deixou. O botón <em>borrar os nomes gardados</em> elimina a lista.' },
-
-      { h2: 'Conexión con Google Sheets' },
-      { p: 'O marcador envía a partida rematada a unha folla de cálculo a través dunha aplicación web de Apps Script, que é a ponte entre unha páxina estática e Google Sheets. A configuración faise unha soa vez.' },
-      { ol: [
-        'Crea unha folla de cálculo en Google Sheets con dúas lapelas, <code>Partidas</code> e <code>Clasificación</code>.',
-        'Abre <strong>Extensiones → Apps Script</strong> e pega o código seguinte.',
-        'Preme <strong>Implementar → Nueva implementación</strong>, elixe o tipo <strong>Aplicación web</strong>, executa a aplicación como a túa conta e dálle acceso a <strong>Cualquier usuario</strong>.',
-        'Copia o URL que remata en <code>/exec</code> e pégao en <strong>Conexión con Google Sheets</strong>, na lapela de estatísticas.'
-      ] },
-      { code: 'apps-script' },
-      { p: 'A lapela <code>Partidas</code> garda unha fila por xogador e partida, e a lapela <code>Clasificación</code> recalcúlase en cada envío coas partidas xogadas, as vitorias e os puntos acumulados por nome. O navegador envía os datos sen ler a resposta, polo que convén comprobar na folla que a partida chegou. Mentres tanto, o botón <em>descargar CSV</em>, na mesma lapela de estatísticas, garda o marcador completo no dispositivo.' }
+      { p: 'Os nomes dos xogadores gárdanse no navegador deste dispositivo, xunto coa última aliñación e a partida en curso. Ao volver abrir a páxina aparecen como suxestións e como botóns de acceso rápido, e unha partida a medias recupérase tal e como se deixou. O botón <em>borrar os nomes gardados</em> elimina a lista.' }
     ]
   },
 
@@ -417,7 +395,7 @@ window.POCHA_I18N = {
     confirmUnsaved: 'This game has not been saved to your account. Start another one and lose it?',
     sheetsSection: 'Google Sheets connection',
     sheetsUrlLabel: 'Apps Script web app URL',
-    sheetsUrlHint: 'The URL is kept on this device. The steps to create the spreadsheet are in the How to play tab.',
+    sheetsUrlHint: 'The URL is kept on this device.',
     sheetsNeedUrl: 'Add the Apps Script web app URL first.',
     sheetsSending: 'Sending the game…',
     sheetsSent: 'Game sent to the spreadsheet. Check the sheet to confirm that the row is there.',
@@ -501,58 +479,7 @@ window.POCHA_I18N = {
       { p: 'The stats tab adds up every finished game in the account and shows, for each player, the games played, the wins, the average points per game, the best score, the share of rounds in which they met their bid, and how many of the missed ones fell short or went over. Each account only sees its own games.' },
 
       { h2: 'Saved names' },
-      { p: 'The names of the players are kept in the browser of this device, together with the last line-up and the game in progress. They come back as suggestions and as quick buttons the next time the page is opened, and an unfinished game is restored as it was left. The <em>delete saved names</em> button clears the list.' },
-
-      { h2: 'Google Sheets connection' },
-      { p: 'The scoreboard sends the finished game to a spreadsheet through an Apps Script web app, which is the bridge between a static page and Google Sheets. The setup is done once.' },
-      { ol: [
-        'Create a spreadsheet in Google Sheets with two tabs, <code>Partidas</code> and <code>Clasificación</code>.',
-        'Open <strong>Extensions → Apps Script</strong> and paste the code below.',
-        'Press <strong>Deploy → New deployment</strong>, choose the <strong>Web app</strong> type, run the app as your own account and give access to <strong>Anyone</strong>.',
-        'Copy the URL that ends in <code>/exec</code> and paste it into <strong>Google Sheets connection</strong>, in the stats tab.'
-      ] },
-      { code: 'apps-script' },
-      { p: 'The <code>Partidas</code> tab keeps one row per player and game, and the <code>Clasificación</code> tab is recomputed on every upload with the games played, the wins and the points accumulated per name. The browser sends the data without reading the answer, so it is worth checking in the spreadsheet that the game has arrived. In the meantime, the <em>download CSV</em> button, also in the stats tab, keeps the full scoreboard on the device.' }
+      { p: 'The names of the players are kept in the browser of this device, together with the last line-up and the game in progress. They come back as suggestions and as quick buttons the next time the page is opened, and an unfinished game is restored as it was left. The <em>delete saved names</em> button clears the list.' }
     ]
-  },
-
-  snippets: {
-    'apps-script': [
-      "function doPost(e) {",
-      "  var data = JSON.parse(e.postData.contents);",
-      "  var book = SpreadsheetApp.getActiveSpreadsheet();",
-      "  var games = book.getSheetByName('Partidas');",
-      "  var board = book.getSheetByName('Clasificación');",
-      "",
-      "  if (games.getLastRow() === 0) {",
-      "    games.appendRow(['Fecha', 'Jugadores', 'Rondas', 'Puesto', 'Nombre', 'Puntos', 'Gana']);",
-      "  }",
-      "  var date = new Date(data.finishedAt);",
-      "  data.standings.forEach(function (row) {",
-      "    games.appendRow([date, data.players.length, data.roundsPlayed,",
-      "                     row.position, row.name, row.total, row.won ? 1 : 0]);",
-      "  });",
-      "",
-      "  board.clear();",
-      "  board.appendRow(['Nombre', 'Partidas', 'Victorias', 'Puntos totales']);",
-      "  var tally = {};",
-      "  var played = games.getRange(2, 5, Math.max(games.getLastRow() - 1, 1), 3).getValues();",
-      "  played.forEach(function (row) {",
-      "    var name = row[0];",
-      "    if (!name) return;",
-      "    if (!tally[name]) tally[name] = { games: 0, wins: 0, points: 0 };",
-      "    tally[name].games += 1;",
-      "    tally[name].wins += Number(row[2]) || 0;",
-      "    tally[name].points += Number(row[1]) || 0;",
-      "  });",
-      "  Object.keys(tally)",
-      "    .sort(function (a, b) { return tally[b].wins - tally[a].wins; })",
-      "    .forEach(function (name) {",
-      "      board.appendRow([name, tally[name].games, tally[name].wins, tally[name].points]);",
-      "    });",
-      "",
-      "  return ContentService.createTextOutput('ok');",
-      "}"
-    ].join('\n')
   }
 };

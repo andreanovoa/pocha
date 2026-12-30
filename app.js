@@ -1550,11 +1550,6 @@
         section.appendChild(row);
         return;
       }
-      if (block.code) {
-        var pre = el('pre', 'docs-code');
-        pre.appendChild(el('code', null, DICT.snippets[block.code]));
-        section.appendChild(pre);
-      }
     });
     return section;
   }

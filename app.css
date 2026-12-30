@@ -298,11 +298,6 @@ html.dark:root body {
 .pocha table.docs-table { margin-bottom: 1rem; }
 .pocha table.docs-table td { text-align: left; }
 .pocha table.docs-table td:last-child { white-space: nowrap; }
-.pocha pre.docs-code {
-  background: var(--code-bg); border: 1px solid var(--border); border-radius: var(--pocha-radius);
-  padding: 0.9rem 1rem; overflow-x: auto; font-size: 0.8rem; line-height: 1.55; margin-bottom: 1rem;
-}
-.pocha pre.docs-code code { background: none; padding: 0; }
 
 /* Layout corrections for wide screens and small screens */
 
@@ -331,7 +326,6 @@ html.dark:root body {
   .pocha .bids-head span:not(:first-child) { width: 3.7rem; white-space: nowrap; }
   .pocha .actions button { flex: 1 1 auto; padding: 0.6rem 0.8rem; }
   .pocha .docs h2 { font-size: 1.15rem; }
-  .pocha pre.docs-code { font-size: 0.72rem; }
 }
 
 /* Subpage switch */
